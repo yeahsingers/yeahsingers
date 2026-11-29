@@ -37,6 +37,18 @@ content:
         type: string
         list: true
 
+      - name: seoTitle
+        label: SEO Title
+        type: string
+
+      - name: metaDescription
+        label: SEO Meta Description
+        type: text
+
+      - name: slug
+        label: Custom URL Slug
+        type: string
+
       - name: body
         label: Article Content
         type: rich-text
