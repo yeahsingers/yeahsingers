@@ -5,7 +5,10 @@ description: "\tDiscover 10 fascinating facts about Michael Jackson, the King of
 pubDate: 2026-11-29
 category: "\tCelebrity Facts"
 image: /images/98eba8ab-7961-4438-b719-a2b57d31c2cc.webp
-tags: Michael Jackson, Music, Celebrity Facts
+tags:
+  - Michael Jackson
+  - Music
+  - Celebrity Facts
 ---
 # Michael Jackson: 10 Interesting Facts You Probably Didn't Know
 
