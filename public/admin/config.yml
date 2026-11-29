@@ -1,0 +1,44 @@
+backend:
+  name: github
+  repo: yeahsingers/yeahsingers
+  branch: main
+  auth_methods:
+    - token
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: posts
+    label: Articles
+    label_singular: Article
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Publish date, name: pubDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Updated date, name: updatedDate, widget: datetime, required: false }
+      - { label: Author, name: author, widget: string, default: "YeahSingers Editorial" }
+      - { label: Category, name: category, widget: string, default: "Entertainment" }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Featured image, name: image, widget: image, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false }
+      - { label: SEO title, name: seoTitle, widget: string, required: false }
+      - { label: SEO description, name: seoDescription, widget: text, required: false }
+      - { label: Article body, name: body, widget: markdown }
+
+  - name: settings
+    label: Site Settings
+    files:
+      - name: snippets
+        label: HTML & Code Snippets
+        file: src/data/snippets.json
+        fields:
+          - { label: Header HTML, name: headerHtml, widget: text, required: false }
+          - { label: Head HTML, name: headHtml, widget: text, required: false }
+          - { label: Footer HTML, name: footerHtml, widget: text, required: false }
+          - { label: Custom CSS, name: customCss, widget: text, required: false }
