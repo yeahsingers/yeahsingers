@@ -4,8 +4,12 @@ import snippets from '../data/snippets.json';
 
 const {
   title = 'YeahSingers',
-  description = 'Singer news, music stories and entertainment.'
+  description = 'Singer news, music stories and entertainment.',
+  image,
+  type = 'website'
 } = Astro.props;
+
+const imageUrl = image ? new URL(image, Astro.url).href : undefined;
 ---
 
 <!doctype html>
@@ -13,15 +17,33 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Basic SEO -->
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={Astro.url.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="YeahSingers" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url.href} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+
+    <!-- Twitter / X -->
+    <meta
+      name="twitter:card"
+      content={imageUrl ? "summary_large_image" : "summary"}
+    />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
 
     {snippets.headHtml && <Fragment set:html={snippets.headHtml} />}
     {snippets.customCss && <style is:global set:html={snippets.customCss} />}
-
-    <title>{title}</title>
-    <link rel="canonical" href={Astro.url.href} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <style is:global>
       :root {
