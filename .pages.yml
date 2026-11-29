@@ -1,0 +1,41 @@
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Articles
+    type: collection
+    path: src/content/posts
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+
+      - name: description
+        label: Description
+        type: text
+
+      - name: pubDate
+        label: Publish Date
+        type: date
+
+      - name: category
+        label: Category
+        type: string
+
+      - name: image
+        label: Featured Image
+        type: image
+
+      - name: tags
+        label: Tags
+        type: string
+
+      - name: body
+        label: Article Content
+        type: rich-text
