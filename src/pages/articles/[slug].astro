@@ -23,7 +23,12 @@ const description =
   post.data.description;
 ---
 
-<Layout title={title} description={description}>
+<Layout
+  title={title}
+  description={description}
+  image={post.data.image}
+  type="article"
+>
   <article class="article">
     <a class="back-link" href="/">← All stories</a>
 
