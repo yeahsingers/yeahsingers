@@ -1,74 +1,174 @@
 
 ---
-import { getCollection, render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
+import snippets from '../data/snippets.json';
 
-export async function getStaticPaths() {
-  const posts = await getCollection(
-    'posts',
-    ({ data }) => !data.draft
-  );
-
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post }
-  }));
-}
-
-const { post } = Astro.props;
-const { Content } = await render(post);
-
-const title = post.data.seoTitle || post.data.title;
-const description = post.data.seoDescription || post.data.description;
-
-const publishedTime = post.data.pubDate.toISOString();
-
-const image = post.data.image;
-const author = post.data.author;
+const {
+  title = 'YeahSingers',
+  description = 'Singer news, music stories and entertainment.'
+} = Astro.props;
 ---
 
-<Layout
-  title={title}
-  description={description}
-  image={image}
-  type="article"
-  publishedTime={publishedTime}
-  author={author}
->
-  <article class="article">
-    <a class="back-link" href="/">← All stories</a>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
 
-    <p class="eyebrow">
-      {post.data.category} · {
-        post.data.pubDate.toLocaleDateString('en-US', {
-          month: 'long',
-          day: 'numeric',
-          year: 'numeric'
-        })
+    {snippets.headHtml && <Fragment set:html={snippets.headHtml} />}
+    {snippets.customCss && <style is:global set:html={snippets.customCss} />}
+
+    <title>{title}</title>
+    <link rel="canonical" href={Astro.url.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <style is:global>
+      :root {
+        font-family: Inter, system-ui, sans-serif;
+        color: #171717;
+        background: #fff;
       }
-    </p>
 
-    <h1>{post.data.title}</h1>
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      a { color: inherit; text-decoration: none; }
 
-    <p class="article-description">
-      {post.data.description}
-    </p>
+      .shell { max-width: 1080px; margin: auto; padding: 0 26px; }
 
-    {image && (
-      <img
-        class="feature-image"
-        src={image}
-        alt={post.data.title}
-        fetchpriority="high"
-      />
-    )}
+      header { border-bottom: 1px solid #eee; }
+      .nav {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
 
-    <div class="article-body">
-      <Content />
-    </div>
+      .brand { font-size: 22px; font-weight: 850; letter-spacing: -1px; }
+      .brand span { color: #777; }
+      .nav-note { font-size: 12px; color: #777; letter-spacing: 1.4px; }
 
-    <p class="byline">
-      By {author}
-    </p>
-  </article>
-</Layout>
+      main { min-height: 70vh; }
+
+      .hero { padding: 100px 0 76px; border-bottom: 1px solid #eee; }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 2px;
+        color: #777;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 8vw, 88px);
+        line-height: .98;
+        letter-spacing: -5px;
+        margin: 22px 0;
+        max-width: 760px;
+      }
+
+      .intro { font-size: 18px; line-height: 1.7; color: #666; max-width: 520px; }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        padding: 48px 0 24px;
+      }
+
+      .section-heading h2 { font-size: 30px; margin: 8px 0 0; }
+
+      .post-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 34px 24px;
+        padding-bottom: 90px;
+      }
+
+      .post-card img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        border-radius: 4px;
+        background: #f3f3f3;
+      }
+
+      .post-meta {
+        font-size: 11px;
+        color: #777;
+        margin-top: 18px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .post-card h3 { font-size: 23px; line-height: 1.2; margin: 10px 0; }
+      .post-card p { font-size: 14px; line-height: 1.65; color: #666; }
+      .read-more { display: inline-block; font-size: 12px; font-weight: 700; margin-top: 8px; }
+
+      footer {
+        border-top: 1px solid #eee;
+        padding: 28px 0;
+        color: #777;
+        font-size: 12px;
+      }
+
+      .article { max-width: 760px; margin: 0 auto; padding: 60px 0 100px; }
+      .back-link { font-size: 13px; color: #777; display: inline-block; margin-bottom: 45px; }
+
+      .article h1 {
+        font-size: clamp(38px, 6vw, 64px);
+        letter-spacing: -3px;
+        line-height: 1.05;
+        margin: 18px 0;
+      }
+
+      .article-description { font-size: 19px; line-height: 1.6; color: #666; }
+      .feature-image { width: 100%; margin: 28px 0; aspect-ratio: 16/9; object-fit: cover; }
+
+      .article-body { font-size: 17px; line-height: 1.85; color: #333; }
+      .article-body h2, .article-body h3 { line-height: 1.2; margin-top: 38px; }
+      .article-body img { max-width: 100%; height: auto; }
+
+      .byline {
+        border-top: 1px solid #eee;
+        padding-top: 22px;
+        margin-top: 48px;
+        color: #777;
+        font-size: 13px;
+      }
+
+      @media (max-width: 760px) {
+        .shell { padding: 0 19px; }
+        .nav { height: 66px; }
+        .hero { padding: 72px 0 55px; }
+        .hero h1 { letter-spacing: -3px; }
+        .post-grid { grid-template-columns: 1fr; gap: 32px; }
+        .post-card h3 { font-size: 22px; }
+        .article { padding: 38px 0 70px; }
+        .article h1 { letter-spacing: -2px; }
+      }
+    </style>
+  </head>
+
+  <body>
+    {snippets.headerHtml && <Fragment set:html={snippets.headerHtml} />}
+
+    <header>
+      <div class="shell nav">
+        <a class="brand" href="/">yeah<span>singers</span>.</a>
+        <span class="nav-note">MUSIC & PEOPLE</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="shell">
+        © {new Date().getFullYear()} YeahSingers. All rights reserved.
+      </div>
+    </footer>
+
+    {snippets.footerHtml && <Fragment set:html={snippets.footerHtml} />}
+  </body>
+</html>
