@@ -35,6 +35,7 @@ content:
       - name: tags
         label: Tags
         type: string
+        list: true
 
       - name: body
         label: Article Content
