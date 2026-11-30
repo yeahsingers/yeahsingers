@@ -4,6 +4,7 @@ description: Meet all six KATSEYE members. Discover their real names,
   nationalities, backgrounds and the story behind the global girl group
 pubDate: 2026-11-30
 category: "\tCelebrity Facts"
+image: /images/images.jpg
 tags:
   - KATSEYE
   - Pop Music
