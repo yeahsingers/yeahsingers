@@ -17,8 +17,6 @@ slug: who-is-ella-langley-biography
 ---
 ## Who Is Ella Langley? Her Life, Songs and Rise to Fame
 
-
-
 Ella Langley is an American country music singer-songwriter whose storytelling, distinctive voice and modern country sound have attracted a growing audience.
 
 Originally from Hope Hull, Alabama, Langley developed an interest in music before pursuing a professional career in Nashville.
@@ -65,3 +63,4 @@ For listeners discovering modern country music, Ella Langley is an artist worth 
 
 
 
+&nbsp;
