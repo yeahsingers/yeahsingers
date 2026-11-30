@@ -3,6 +3,7 @@ title: "Ariana Grande: From Television Actress to Music Superstar"
 description: Explore Ariana Grande's journey from Broadway and Nickelodeon to
   international pop music, major albums and acting success
 pubDate: 2026-11-30
+image: /images/images (3).jpg
 tags:
   - Ariana Grande
 seoTitle: "Ariana Grande: From Television Actress to Music Superstar"
