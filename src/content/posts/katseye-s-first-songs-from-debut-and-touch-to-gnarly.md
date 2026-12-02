@@ -6,6 +6,7 @@ description: >-
 pubDate: 2026-12-02
 category: Entertainment
 image: /images/images (3)-1.jpg
+seoTitle: "KATSEYE's First Songs: From \"Debut\" and \"Touch\" to \"Gnarly\""
 metaDescription: >-
   A guide to KATSEYE's early music, including the SIS (Soft Is Strong) EP,
   "Debut," "Touch," "Flame" and the hyperpop single "Gnarly.
