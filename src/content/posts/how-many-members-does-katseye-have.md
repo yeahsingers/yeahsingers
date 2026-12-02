@@ -5,6 +5,7 @@ description: >-
   and learn how the lineup was chosen.
 pubDate: 2026-12-02
 category: Entertainment
+image: /images/images (2)-1.jpg
 seoTitle: How Many Members Does KATSEYE Have?
 metaDescription: >-
   KATSEYE has six members. Meet Manon, Daniela, Sophia, Lara, Megan and Yoonchae
